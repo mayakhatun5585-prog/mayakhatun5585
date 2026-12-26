@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <title>অর্ডার সিস্টেম</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; }
+        input[type="text"], select, number { width: 100%; padding: 8px; box-sizing: border-box; }
+        button { padding: 10px 15px; background-color: #28a745; color: white; border: none; cursor: pointer; }
+        #summary { margin-top: 20px; border-top: 1px solid #ccc; padding-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <h2>অর্ডার ফর্ম</h2>
+    <div class="form-group">
+        <label>আপনার নাম:</label>
+        <input type="text" id="name" placeholder="নাম লিখুন">
+    </div>
+    <div class="form-group">
+        <label>আপনার ঠিকানা:</label>
+        <input type="text" id="address" placeholder="ঠিকানা লিখুন">
+    </div>
+    <div class="form-group">
+        <label>মোবাইল নম্বর:</label>
+        <input type="text" id="phone" placeholder="মোবাইল নম্বর লিখুন">
+    </div>
+
+    <div class="form-group">
+        <label>পণ্য নির্বাচন করুন:</label>
+        <select id="product">
+            <option value="বোরখা">বোরখা - ৮০০ টাকা</option>
+            <option value="জামা">জামা - ৫০০ টাকা</option>
+            <option value="শার্ট">শার্ট - ৬০০ টাকা</option>
+            <option value="প্যান্ট">প্যান্ট - ৭০০ টাকা</option>
+            <option value="গেনজি">গেনজি - ৩০০ টাকা</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>রঙ নির্বাচন করুন:</label>
+        <select id="color">
+            <option value="লাল">লাল</option>
+            <option value="নীল">নীল</option>
+            <option value="কালো">কালো</option>
+            <option value="সাদা">সাদা</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>পরিমাণ:</label>
+        <input type="number" id="quantity" value="1" min="1">
+    </div>
+
+    <button onclick="calculateOrder()">হিসাব করুন</button>
+
+    <div id="summary" style="display:none;">
+        <h3>অর্ডারের বিবরণী:</h3>
+        <p><strong>নাম:</strong> <span id="summ-name"></span></p>
+        <p><strong>ঠিকানা:</strong> <span id="summ-address"></span></p>
+        <p><strong>মোবাইল:</strong> <span id="summ-phone"></span></p>
+        <p><strong>পণ্য:</strong> <span id="summ-product"></span></p>
+        <p><strong>রঙ:</strong> <span id="summ-color"></span></p>
+        <p><strong>পরিমাণ:</strong> <span id="summ-quantity"></span></p>
+        <p><strong>মোট মূল্য:</strong> <span id="summ-total"></span> টাকা</p>
+        <button onclick="confirmOrder()" style="background-color: #007bff;">অর্ডার কনফার্ম করুন</button>
+    </div>
+
+    <script>
+        function calculateOrder() {
+            var name = document.getElementById('name').value;
+            var address = document.getElementById('address').value;
+            var phone = document.getElementById('phone').value;
+            var product = document.getElementById('product').value;
+            var color = document.getElementById('color').value;
+            var quantity = document.getElementById('quantity').value;
+
+            if (name === '' || address === '' || phone === '') {
+                alert('দয়া করে নাম, ঠিকানা এবং মোবাইল নম্বর লিখুন।');
+                return;
+            }
+
+            var prices = { "বোরখা": 800, "জামা": 500, "শার্ট": 600, "প্যান্ট": 700, "গেনজি": 300 };
+            var unitPrice = prices[product];
+            var totalPrice = unitPrice * quantity;
+
+            document.getElementById('summ-name').innerText = name;
+            document.getElementById('summ-address').innerText = address;
+            document.getElementById('summ-phone').innerText = phone;
+            document.getElementById('summ-product').innerText = product;
+            document.getElementById('summ-color').innerText = color;
+            document.getElementById('summ-quantity').innerText = quantity;
+            document.getElementById('summ-total').innerText = totalPrice;
+
+            document.getElementById('summary').style.display = 'block';
+        }
+
+        function confirmOrder() {
+            var name = document.getElementById('summ-name').innerText;
+            var product = document.getElementById('summ-product').innerText;
+            var total = document.getElementById('summ-total').innerText;
+            alert('ধন্যবাদ ' + name + '! আপনার ' + product + ' এর ' + total + ' টাকার অর্ডারটি সফলভাবে কনফার্ম হয়েছে।');
+        }
+    </script>
+
+</body>
+</html>
